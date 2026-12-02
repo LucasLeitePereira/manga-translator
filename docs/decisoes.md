@@ -38,3 +38,11 @@ Cada decisão: o que foi escolhido, as alternativas e o porquê.
 3. **PaddleOCR (detector)** deve ficar abaixo dos dois, por ser genérico e achar linha por linha. Serve de linha de base: se o YOLO não ganhar dele com folga, o treino não compensou.
 
 **Testes de generalização:** incluir no gabarito páginas de um mangá que o YOLO não viu no treino.
+
+## 2026-12-01: três classes de texto na anotação
+- **`balao`**: fala dentro de balão.
+- **`fora_balao`**: texto solto na página (narração, pensamento sem balão).
+- **`sfx`**: onomatopeia.
+- **Por quê:** num teste visual com o detector do PaddleOCR, uma onomatopeia coreana grande, desenhada à mão e atravessando a borda do quadro ("스윽…") foi detectada só em parte (um caractere de três). Onomatopeia é bem mais difícil que texto de balão; misturada com a narração, derrubaria a nota da classe e esconderia o desempenho real em cada tipo.
+- **Consequência:** as métricas são calculadas por classe. A decisão de traduzir ou não cada classe fica para depois, sem precisar anotar de novo.
+- Essa página entra no conjunto de teste como caso difícil.
