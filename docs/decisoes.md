@@ -57,3 +57,4 @@ Cada decisão: o que foi escolhido, as alternativas e o porquê.
 ## 2026-12-01: regras de anotação para casos de borda
 - **Balão só com pontuação** ("!", "?", "..."): não anotar. Não há o que traduzir, e o detector não deve ser punido por ignorá-lo.
 - **Balão cortado na borda da imagem:** anotar só se houver texto visível dentro da imagem.
+- **Texto do cenário** (marca de roupa, placa, rótulo, tela de celular desenhada): não anotar. Faz parte do desenho e não é traduzido; anotar puniria o recall do detector por algo que a esteira não usa. Exemplo: "MAKE IT SMALL" na roupa da p. 5 do KSTM, não detectado pelo Paddle.
