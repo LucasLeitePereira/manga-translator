@@ -22,3 +22,19 @@ Cada decisão: o que foi escolhido, as alternativas e o porquê.
 - **Escolhidos:** detector do PaddleOCR, YOLO com fine-tuning e FCENet.
 - **Papel de cada um:** Paddle é a linha de base genérica e sem treino (mede se o treino vale a pena e compara linha contra balão inteiro); YOLO é o modelo treinado em balões; FCENet é a referência do melhor resultado publicado em quadrinhos.
 - **Descartado:** comic-text-detector, para manter uma linha de base genérica.
+
+## Etapa 1: detecção de balões, meta e hipóteses
+
+**Meta:** escolher, com números, o detector de balões da esteira.
+
+**Pronto quando:**
+- os três detectores rodaram no mesmo gabarito (10 a 20 páginas variadas, com as caixas dos balões anotadas);
+- cada um tem precisão, recall e mAP com IoU ≥ 0,5, além do tempo por página na CPU;
+- a escolha está escrita aqui, com o motivo.
+
+**Hipóteses (escritas antes do teste):**
+1. **FCENet** deve ser o mais preciso, por ter sido o melhor detector em quadrinhos no COMICS Text+. Ponto de atenção: aquele estudo usou quadrinhos americanos antigos, e não mangá; pode cair com balões de mangá e texto sobre o desenho.
+2. **YOLO com fine-tuning** pode ganhar no mangá específico em que foi treinado, por detectar o balão inteiro. Risco: piorar em mangás com outro estilo de desenho.
+3. **PaddleOCR (detector)** deve ficar abaixo dos dois, por ser genérico e achar linha por linha. Serve de linha de base: se o YOLO não ganhar dele com folga, o treino não compensou.
+
+**Testes de generalização:** incluir no gabarito páginas de um mangá que o YOLO não viu no treino.
