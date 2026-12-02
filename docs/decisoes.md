@@ -17,3 +17,8 @@ Cada decisão: o que foi escolhido, as alternativas e o porquê.
 
 ## Riscos
 - Fonte estilizada e caixa alta podem derrubar OCR genérico. Plano: medir a taxa de erro por caractere; se for alta, fine-tuning do OCR com dados do COMICS Text+ (conferir a licença) e dados sintéticos com fontes de quadrinhos.
+
+## 2026-12-01: os três detectores da comparação
+- **Escolhidos:** detector do PaddleOCR, YOLO com fine-tuning e FCENet.
+- **Papel de cada um:** Paddle é a linha de base genérica e sem treino (mede se o treino vale a pena e compara linha contra balão inteiro); YOLO é o modelo treinado em balões; FCENet é a referência do melhor resultado publicado em quadrinhos.
+- **Descartado:** comic-text-detector, para manter uma linha de base genérica.
