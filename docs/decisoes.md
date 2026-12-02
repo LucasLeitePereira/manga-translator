@@ -46,3 +46,10 @@ Cada decisão: o que foi escolhido, as alternativas e o porquê.
 - **Por quê:** num teste visual com o detector do PaddleOCR, uma onomatopeia coreana grande, desenhada à mão e atravessando a borda do quadro ("스윽…") foi detectada só em parte (um caractere de três). Onomatopeia é bem mais difícil que texto de balão; misturada com a narração, derrubaria a nota da classe e esconderia o desempenho real em cada tipo.
 - **Consequência:** as métricas são calculadas por classe. A decisão de traduzir ou não cada classe fica para depois, sem precisar anotar de novo.
 - Essa página entra no conjunto de teste como caso difícil.
+
+## 2026-12-01: coleta de páginas
+- **Regra:** 10 páginas de cada obra lida (mangá, manhwa ou HQ).
+- **Divisão por obra:** treino e teste separados por obra, e não por página. Páginas da mesma obra são muito parecidas (mesmo desenhista, mesma fonte); se ficarem nos dois lados, o teste mede memória do estilo, e não generalização.
+- **Teste:** cerca de 30 páginas (3 obras, uma de cada tipo, se possível), nunca usadas em treino.
+- **Manhwa (webtoon):** é uma tira vertical contínua; cortar em pedaços de tamanho parecido com uma página e registrar a regra de corte.
+- Anotar em uma planilha: obra, tipo, idioma, página e se é treino ou teste.
