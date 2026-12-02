@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
+
+# páginas de mangá (direitos autorais)
+data/*
+!data/.gitkeep
+
+# modelos e pesos
+*.pt
+*.onnx
+*.gguf
+runs/
