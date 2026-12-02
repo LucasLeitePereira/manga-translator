@@ -21,3 +21,8 @@ Todos os experimentos são medidos no **mesmo conjunto de teste**, que nunca é 
 - PaddlePaddle 3.3.x quebra a inferência em CPU (bug do oneDNN: `ConvertPirAttribute2RuntimeAttribute not support`); a 3.2.2 é a última versão sem o bug. Ref.: https://github.com/PaddlePaddle/Paddle/issues/77340
 - `PP-OCRv6_medium_det` não carregou com `paddlepaddle==3.0.0` (erro de atributo `strides`), por ser um modelo salvo em versão mais nova.
 - Desligar o oneDNN (`enable_mkldnn=False`) evita o bug, mas há relatos de inferência 3 a 6 vezes mais lenta.
+
+## Experimento 1: observações visuais (KSTM, manhwa, inglês, 8 páginas, antes da anotação)
+- **Falas em inglês (p. 1, 2, 3, 10):** todas as linhas detectadas, inclusive fonte estilizada (p. 2). Detecção por **linha**, não por balão (o balão da p. 2 virou 9 caixas): para traduzir, será preciso agrupar as linhas de cada balão.
+- **Onomatopeias:** pequenas ou compactas detectadas ("우물 우물", p. 5; "터억", p. 7, numa caixa inclinada; "UGH!" e "AGH?!"). Repetidas e espalhadas, agrupamento inconsistente ("달 달 달…", p. 8). Grande e espaçada, detecção parcial ("스윽…", p. 6, 1 de 3 caracteres). Hipótese: o problema é o tamanho e o espaçamento, não o idioma.
+- **Não detectado:** balão só com "!" (p. 7), que pela regra acima não entra no gabarito.

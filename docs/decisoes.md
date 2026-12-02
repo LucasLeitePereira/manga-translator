@@ -53,3 +53,7 @@ Cada decisão: o que foi escolhido, as alternativas e o porquê.
 - **Teste:** cerca de 30 páginas (3 obras, uma de cada tipo, se possível), nunca usadas em treino.
 - **Manhwa (webtoon):** é uma tira vertical contínua; cortar em pedaços de tamanho parecido com uma página e registrar a regra de corte.
 - Anotar em uma planilha: obra, tipo, idioma, página e se é treino ou teste.
+
+## 2026-12-01: regras de anotação para casos de borda
+- **Balão só com pontuação** ("!", "?", "..."): não anotar. Não há o que traduzir, e o detector não deve ser punido por ignorá-lo.
+- **Balão cortado na borda da imagem:** anotar só se houver texto visível dentro da imagem.
