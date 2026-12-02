@@ -24,7 +24,7 @@ Restrição de hardware: deve rodar em um notebook com 8 GB de RAM e GPU de 2 GB
 
 Métricas: precisão, recall e mAP com IoU ≥ 0,5, além do tempo por página na CPU.
 
-Veja [docs/decisoes.md](docs/decisoes.md) para o registro das decisões.
+Veja [docs/decisoes.md](docs/decisoes.md) para o registro das decisões e [docs/resultados.md](docs/resultados.md) para a tabela de resultados.
 
 ## Dados
 
