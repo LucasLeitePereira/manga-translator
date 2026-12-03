@@ -2,6 +2,17 @@
 
 Cada decisão: o que foi escolhido, as alternativas e o porquê.
 
+## 2026-12-03: revisão do plano (ver `plano.md`)
+- **Esteira completa antes dos experimentos de detecção:** uma versão crua de ponta a ponta mostra qual etapa é o gargalo antes de investir em treino.
+- **Validação e teste separados, por obra:** as escolhas são feitas na validação, e o teste é aberto uma única vez, no fim. Olhar o teste a cada rodada ajusta o resultado ao teste.
+- **Mesma régua para todos os detectores:** o Paddle e o FCENet acham linhas e o YOLO acha balões. As linhas são agrupadas em balões antes de calcular o IoU.
+- **Métricas ampliadas:**
+  - mAP@[0,5:0,95] além da mAP@0,5, por classe e por domínio;
+  - intervalo por bootstrap, contando balões em vez de páginas;
+  - tempo e memória medidos na máquina local.
+- **Gabarito em dois níveis:** a caixa do balão e o texto transcrito, para medir também o OCR e a esteira inteira.
+- **Gabarito atual:** 30 páginas, sendo 10 de HQ (duas histórias), 10 de manhwa e 10 de mangá.
+
 ## 2026-12-01: começar com inglês → português
 - **Alternativas:** japonês ou coreano direto.
 - **Por quê:** consigo avaliar a tradução sozinho, e OCR de texto latino é mais simples. Para o japonês, depois, troca-se só o OCR (manga-ocr).

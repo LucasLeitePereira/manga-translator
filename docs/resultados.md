@@ -2,13 +2,17 @@
 
 Todos os experimentos são medidos no **mesmo conjunto de teste**, que nunca é usado em treino.
 
-| # | Experimento | Treino | Precisão | Recall | mAP@0,5 | Tempo/página (CPU) | Data |
-|---|---|---|---|---|---|---|---|
-| 1 | PaddleOCR (detector) | nenhum, pesos prontos | | | | | |
-| 2 | FCENet | nenhum, pesos prontos | | | | | |
-| 3 | PaddleOCR (detector) | fine-tuning | | | | | |
-| 4 | FCENet | fine-tuning | | | | | |
-| 5 | YOLO nano | fine-tuning | | | | | |
+Os números de cada experimento vêm da **validação**. O teste é aberto uma única vez, no fim (ver `plano.md`).
+
+| # | Experimento | Treino | Precisão | Recall | mAP@0,5 | mAP@[0,5:0,95] | Tempo/página (local) | Memória | Data |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | PaddleOCR (detector) | nenhum, pesos prontos | | | | | | | |
+| 2 | FCENet | nenhum, pesos prontos | | | | | | | |
+| 3 | PaddleOCR (detector) | fine-tuning | | | | | | | |
+| 4 | FCENet | fine-tuning | | | | | | | |
+| 5 | YOLO nano | fine-tuning | | | | | | | |
+
+As métricas também são reportadas por classe (`balao`, `fora_balao`, `sfx`) e por domínio (HQ, manhwa, mangá), com intervalo por bootstrap.
 
 ## Regras para a comparação ser justa
 - **Treino e teste separados:** as páginas de teste nunca entram no fine-tuning, senão o resultado é inflado (vazamento).
